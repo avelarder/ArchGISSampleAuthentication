@@ -1,0 +1,6 @@
+@ArchGISSampleAuthentication_HostAddress = http://localhost:5296
+
+GET {{ArchGISSampleAuthentication_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
