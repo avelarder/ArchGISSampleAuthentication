@@ -22,10 +22,12 @@ namespace ArchGISSampleAuthentication
             // Add HttpClient for ArcGIS API calls
             builder.Services.AddHttpClient<ArcGisTokenHandler>();
             builder.Services.AddHttpClient<ArcGisTokenService>();
+            builder.Services.AddHttpClient<ArcGisOAuthService>();
             builder.Services.AddHttpClient<ArcGisAuthenticationHandler>();
             
             // Register ArcGIS authentication services
             builder.Services.AddScoped<IArcGisTokenService, ArcGisTokenService>();
+            builder.Services.AddScoped<IArcGisOAuthService, ArcGisOAuthService>();
             builder.Services.AddScoped<IAuthorizationHandler, ArcGisTokenHandler>();
             
             // Configure authentication with a default scheme
