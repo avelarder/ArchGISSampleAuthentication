@@ -1,6 +1,49 @@
+File: ArchGISSampleAuthentication\ArchGISSampleAuthentication.http
+````````
 @ArchGISSampleAuthentication_HostAddress = http://localhost:5296
 
 GET {{ArchGISSampleAuthentication_HostAddress}}/weatherforecast/
 Accept: application/json
 
 ###
+
+# Sign up a new ArcGIS user
+POST {{ArchGISSampleAuthentication_HostAddress}}/api/auth/signup
+Content-Type: application/json
+
+{
+  "username": "testuser123",
+  "password": "SecurePassword123!",
+  "firstName": "John",
+  "lastName": "Doe",
+  "email": "john.doe@example.com"
+}
+
+###
+
+# Login with ArcGIS credentials
+POST {{ArchGISSampleAuthentication_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "your_arcgis_username",
+  "password": "your_arcgis_password"
+}
+
+###
+
+# Get user profile (requires authentication)
+GET {{ArchGISSampleAuthentication_HostAddress}}/api/auth/profile
+Authorization: Bearer {{token}}
+
+###
+
+# Test authenticated endpoint
+GET {{ArchGISSampleAuthentication_HostAddress}}/api/mapdata
+Authorization: Bearer {{token}}
+
+###
+````````
+
+
+# Response

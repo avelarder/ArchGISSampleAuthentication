@@ -1,5 +1,6 @@
 using ArchGISSampleAuthentication.Authentication;
 using ArchGISSampleAuthentication.Services;
+using ArchGISSampleAuthentication.Models;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authorization;
 
@@ -13,6 +14,10 @@ namespace ArchGISSampleAuthentication
 
             // Add services to the container.
             builder.Services.AddControllers();
+            
+            // Configure ArcGIS settings
+            builder.Services.Configure<ArcGISConfiguration>(
+                builder.Configuration.GetSection(ArcGISConfiguration.SectionName));
             
             // Add HttpClient for ArcGIS API calls
             builder.Services.AddHttpClient<ArcGisTokenHandler>();
