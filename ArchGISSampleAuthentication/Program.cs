@@ -1,5 +1,6 @@
 using ArchGISSampleAuthentication.Authentication;
 using ArchGISSampleAuthentication.Services;
+using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authorization;
 
 namespace ArchGISSampleAuthentication
@@ -16,14 +17,23 @@ namespace ArchGISSampleAuthentication
             // Add HttpClient for ArcGIS API calls
             builder.Services.AddHttpClient<ArcGisTokenHandler>();
             builder.Services.AddHttpClient<ArcGisTokenService>();
+            builder.Services.AddHttpClient<ArcGisAuthenticationHandler>();
             
             // Register ArcGIS authentication services
             builder.Services.AddScoped<IArcGisTokenService, ArcGisTokenService>();
             builder.Services.AddScoped<IAuthorizationHandler, ArcGisTokenHandler>();
             
+            // Configure authentication with a default scheme
+            builder.Services.AddAuthentication("ArcGIS")
+                .AddScheme<AuthenticationSchemeOptions, ArcGisAuthenticationHandler>("ArcGIS", options => { });
+            
             // Configure authorization
             builder.Services.AddAuthorization(options =>
             {
+                options.DefaultPolicy = new AuthorizationPolicyBuilder("ArcGIS")
+                    .RequireAuthenticatedUser()
+                    .Build();
+                    
                 options.AddPolicy("ArcGisPolicy", policy =>
                     policy.Requirements.Add(new ArcGisRequirement()));
             });

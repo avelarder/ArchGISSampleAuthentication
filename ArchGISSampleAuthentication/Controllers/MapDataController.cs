@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace ArchGISSampleAuthentication.Controllers
 {
-    [Authorize(Policy = "ArcGisPolicy")]
+    [Authorize]
     [ApiController]
     [Route("api/[controller]")]
     public class MapDataController : ControllerBase

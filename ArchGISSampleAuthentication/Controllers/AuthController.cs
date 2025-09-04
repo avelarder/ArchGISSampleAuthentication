@@ -36,7 +36,7 @@ namespace ArchGISSampleAuthentication.Controllers
         }
 
         [HttpGet("profile")]
-        [Authorize(Policy = "ArcGisPolicy")]
+        [Authorize]
         public IActionResult GetProfile()
         {
             var username = User.FindFirst("username")?.Value;

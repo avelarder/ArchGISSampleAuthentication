@@ -5,7 +5,7 @@ This project demonstrates how to implement ArcGIS authentication in a .NET Core 
 ## Features
 
 - ArcGIS token-based authentication
-- Custom authorization handler for validating ArcGIS tokens
+- Custom authentication handler for validating ArcGIS tokens
 - Login endpoint for obtaining tokens with username/password
 - Secured API endpoints that require valid ArcGIS tokens
 - Swagger UI with Bearer token support
@@ -66,7 +66,14 @@ Navigate to `https://localhost:7xxx/swagger` to access the Swagger UI.
    
    curl -X GET "https://localhost:7xxx/api/MapData/layers" \
         -H "Authorization: Bearer YOUR_TOKEN_HERE"
+        
+   curl -X GET "https://localhost:7xxx/WeatherForecast" \
+        -H "Authorization: Bearer YOUR_TOKEN_HERE"
    ```
+
+**Note:** The token can be sent with or without the "Bearer " prefix. Both formats work:
+- `Authorization: Bearer YOUR_TOKEN_HERE`
+- `Authorization: YOUR_TOKEN_HERE`
 
 ### 4. Available Endpoints
 
@@ -83,14 +90,15 @@ Navigate to `https://localhost:7xxx/swagger` to access the Swagger UI.
 
 1. **User Login:** Provide ArcGIS Online username and password to `/api/Auth/login`
 2. **Token Generation:** The API calls ArcGIS Online to generate a token
-3. **Token Usage:** Include the token in the `Authorization` header as `Bearer {token}`
-4. **Token Validation:** For each secured request, the API validates the token with ArcGIS Online
+3. **Token Usage:** Include the token in the `Authorization` header as `Bearer {token}` or just `{token}`
+4. **Token Validation:** For each secured request, the authentication handler validates the token with ArcGIS Online
 5. **Access Granted:** If the token is valid, the request proceeds and user claims are attached
 
 ## Architecture
 
+- **ArcGisAuthenticationHandler:** Custom authentication handler that validates tokens with ArcGIS Online and sets up claims
 - **ArcGisRequirement:** Authorization requirement for ArcGIS authentication
-- **ArcGisTokenHandler:** Custom authorization handler that validates tokens with ArcGIS Online
+- **ArcGisTokenHandler:** Additional authorization handler for complex authorization scenarios
 - **ArcGisTokenService:** Service for generating tokens from username/password
 - **AuthController:** Provides login endpoint and user profile
 - **MapDataController:** Example secured controller for GIS data
@@ -102,6 +110,7 @@ Navigate to `https://localhost:7xxx/swagger` to access the Swagger UI.
 - User information is extracted and added as claims
 - All secured endpoints require valid ArcGIS tokens
 - HTTPS is enforced in production environments
+- Default authentication scheme is configured to handle all secured endpoints
 
 ## Development Notes
 
@@ -109,3 +118,4 @@ Navigate to `https://localhost:7xxx/swagger` to access the Swagger UI.
 - ArcGIS tokens are short-lived and need to be refreshed periodically
 - Token validation happens on every request to ensure security
 - Logging is implemented for authentication events
+- The authentication handler supports both "Bearer token" and "token" formats
